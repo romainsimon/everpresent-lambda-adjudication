@@ -1,0 +1,464 @@
+\documentclass[aps,prd,twocolumn,amsmath,amssymb,floatfix,nofootinbib,11pt]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+
+\begin{document}
+
+\title{Supernova success and sound-horizon failure of Everpresent $\Lambda$:\\
+an independent test of stochastic dark energy}
+
+\author{Romain Simon}
+\affiliation{Independent Researcher}
+
+\date{\today}
+
+\begin{abstract}
+Everpresent $\Lambda$, motivated by causal set theory and unimodular gravity,
+models the cosmological ``constant'' as a stochastic function of cosmic time
+with zero mean and magnitude of order the ambient energy density at every
+epoch. Das, Nasiri and Yazdi recently reported that 16 of 90{,}000 seeded
+realizations of their Model~1 fit the Pantheon$+$SH0ES supernova compilation
+better than flat $\Lambda$CDM. We present, to our knowledge, the first
+independent reproduction of its rare-tail result: a reimplementation built
+from the published papers alone
+recovers the background statistics at three published anchors, the reported
+best-fit $\chi^2$ distribution quantiles to a factor $1.2$--$1.5$, and $6$
+winning realizations in $90{,}000$ seeds. This rate is a factor $\sim 2.7$
+below the published rate and the discrepancy remains unresolved. Winner
+parameters $h \in [0.711, 0.733]$, $\Omega_m \in [0.31, 0.78]$,
+$\alpha \in [0.0071, 0.0104]$ match the published population. A second,
+independently coded scan of all $90{,}000$ seeds recovers exactly the same
+six seeds, both with the original one-redshift convention and with the
+official Pantheon$+$ use of $z_{\rm HD}$ and $z_{\rm hel}$. We then subject
+the winners to expansion-rate data,
+which the original analysis did not use. Cosmic chronometers disfavor five of
+the six winners under diagonal errors; the published systematic covariance
+removes the remaining seed's small advantage. Adding DESI DR2 baryon
+acoustic oscillation data with a background sound horizon computed
+\emph{per realization} disfavors all six with margins
+$\Delta\chi^2 = +128$ to $+1974$. Their joint optima predict
+$r_d = 90$--$124\,\mathrm{Mpc}$ where the reference fit gives
+$146\,\mathrm{Mpc}$. High physical matter density is the common source of
+the deficit, while the stochastic early history changes $r_d$ in a
+seed-dependent direction. This is a strong conditional exclusion of the six
+supernova winners under the stated drag calibration, not a no-go theorem for
+all Model~1 histories or a substitute for a recombination and perturbation
+calculation.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+The cosmological constant problem invites the hypothesis that $\Lambda$ is
+not a constant at all. In causal set theory, spacetime discreteness combined
+with unimodular gravity suggests that $\Lambda$ conjugate to the spacetime
+four-volume $V$ carries an intrinsic Poisson fluctuation, with magnitude
+$\sim 1/\sqrt{V}$ and vanishing mean~\cite{Sorkin2007,Ahmed2004}. Since
+$1/\sqrt{V(t)}$ tracks the critical density at every epoch, such a
+$\Lambda$ is ``everpresent'': always of order the ambient energy density,
+fluctuating in sign on roughly a Hubble timescale. The observed coincidence
+$\rho_\Lambda \sim \rho_m$ today is then structural rather than tuned.
+
+Das, Nasiri and Yazdi~\cite{DasI,DasII} turned this heuristic into a
+concrete seeded stochastic model (Model~1) and confronted it with data.
+Their central supernova result~\cite{DasII} is a selection claim: running an
+independent MCMC over $(\Omega_m^0 h^2, \alpha, M_B)$ for each of 90{,}000
+random seeds against Pantheon$+$SH0ES~\cite{Brout2022,Riess2022}, they find
+55 seeds within $\chi^2 \in [1481, 1490]$ of their $\Lambda$CDM reference
+$1485.3$, of which 16 beat it. Earlier work by Zwane, Afshordi and
+Sorkin~\cite{Zwane2018} had confronted previous incarnations of the model
+with CMB, $D_V$-only BAO and supernova data; no independent group has
+reproduced the Model~1 selection claim, and Ref.~\cite{DasII} states
+explicitly that its analysis is restricted to supernova and CMB data.
+
+This paper does two things. First, it reports, to our knowledge, the first independent
+reproduction of the Model~1 supernova claim
+(Sec.~\ref{sec:reproduction}), from a reimplementation built from the
+published papers alone, cross-checked by a second, independently written
+implementation. The reproduction is genuine: rare realizations of a
+sign-fluctuating $\Lambda$ do fit Pantheon$+$SH0ES better than flat
+$\Lambda$CDM, in a properly Cepheid-anchored likelihood, at a rate within a
+factor three of the published one. Second, it closes the gap the original
+analysis left open (Sec.~\ref{sec:exclusion}): the same winning
+realizations are tested against low-redshift expansion observables,
+cosmic chronometers~\cite{Moresco2012,Moresco2016,MorescoCov} and DESI DR2
+baryon acoustic oscillations~\cite{DESIDR2}, the latter requiring a sound
+horizon computed per realization since an everpresent component perturbs
+the pre-recombination expansion as well. All six tested winners are strongly
+disfavored under the stated background-level drag prescription, with large
+margins and an identifiable common tension
+(Sec.~\ref{sec:mechanism}).
+
+Throughout, ``winner'' means a realization whose best-fit $\chi^2$ against
+Pantheon$+$SH0ES, optimizing $(\Omega_m^0 h^2, \alpha, M_B)$ at fixed seed,
+is lower than the best-fit flat $\Lambda$CDM $\chi^2$ in the same
+likelihood.
+
+\section{Model and implementation}
+\label{sec:model}
+
+Model~1~\cite{DasI} generates one expansion history per seed $s$. With
+lengths in units of $c/H_{100}$, $H_{100} = 100\,\mathrm{km\,s^{-1}\,
+Mpc^{-1}}$, the discretized history evolves
+\begin{equation}
+\Lambda_n = \frac{S_n}{V_n}, \qquad
+S_n = \sum_{k \le n} 8\pi\alpha \sqrt{\Delta V_k}\,\xi_k,
+\label{eq:model}
+\end{equation}
+where $V_n$ is the four-volume of the past light cone at step $n$,
+$\Delta V_k$ its increment, $\xi_k$ independent standard normal draws fixed
+by the seed, and $\alpha$ the single free amplitude. The Friedmann equation
+$h^2(a) = \Omega_m^0 h^2 a^{-3} + \Omega_r^0 h^2 a^{-4} + \Lambda/3$ closes
+the system; realizations that drive $h^2 \le 0$ are discarded, following
+Ref.~\cite{DasI}. The present-day $h$ is \emph{derived} from the endpoint,
+which makes $\Omega_m^0 h^2$ the physical free parameter; we integrate on a
+uniform grid in $\ln a$ from $a = 10^{-4}$, with the initial four-volume set
+by a $\Lambda$-free radiation-era history as prescribed in Ref.~\cite{DasII}.
+
+Three independent published anchors validate the implementation. At
+$\Omega_m^0 h^2 = 0.14$, Ref.~\cite{DasI} reports survival fractions of
+$99.9\%$, $32.3\%$ and $5.35\%$ at $\alpha = 0.005, 0.010, 0.012$, and a
+mean $H_0$ of surviving runs near $40\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$. We
+find $100.0\%$, $38.0\%$, $7.4\%$ and mean $H_0 = 38.1, 40.2, 41.0$
+respectively, with the published upward trend. The small survival excess is
+the expected direction for our step size, and doubling the time resolution
+leaves the tail statistics stable (7 versus 9 near-winners below
+$\Delta\chi^2 = +50$ on a 500-seed control grid).
+
+The supernova likelihood uses the Pantheon$+$SH0ES release: 1657 light-curve
+rows (calibrators or $z > 0.01$), the full STAT$+$SYS covariance, Cepheid
+host distances substituted for the 77 calibrator rows, and the absolute
+magnitude $M_B$ profiled analytically. Following the public CosmoSIS
+likelihood, the cosmological integral uses $z_{\rm HD}$ and the final
+luminosity factor uses $z_{\rm hel}$. The flat $\Lambda$CDM best fit is
+$\Omega_m = 0.332$, $H_0 = 73.5\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$ at
+$\chi^2 = 1452.02$. Using $z_{\rm HD}$ in both places instead gives
+$1452.64$. Neither result, nor the public STATONLY covariance result
+$1528.83$, reproduces the source paper's approximate $1485.3$. Because the
+source does not publish the exact likelihood configuration or code path,
+the origin of that number remains underdetermined. For direct comparison
+with the public likelihood, the tables below use the official
+$z_{\rm HD}$-integral plus $z_{\rm hel}$-luminosity convention. The
+one-redshift convention is retained as a robustness test and selects the
+same six seeds.
+
+We emphasize one negative control. Scoring realizations with the model
+distance modulus at the calibrator redshifts instead of the Cepheid
+distances, while anchoring the reference, produces a spurious
+$\mathcal{O}(+200)$ gap; conversely, dropping the Cepheid anchor entirely
+(free offset) inflates the winner rate by a factor $\sim 27$ and drives
+winners to unphysical $h \in [0.18, 1.6]$. The Cepheid-anchored treatment is
+both what Ref.~\cite{DasII} describes and the only one whose quantiles match
+the published ones.
+
+\section{Reproduction of the supernova claim}
+\label{sec:reproduction}
+
+For each of 90{,}000 seeds we optimize $(\Omega_m^0 h^2, \alpha)$ over the
+published priors ($[0.01, 1] \times [0.001, 0.025]$) with $M_B$ profiled: a
+252-point dense grid followed by local refinement of every candidate within
+$+25$ of the reference. This differs from the source paper's per-seed MCMC,
+so an exact comparison of selection efficiencies is not available.
+
+\begin{table}[t]
+\caption{Distribution-level reproduction. Fractions of seeds whose best-fit
+$\chi^2$ lies below the stated offset from the $\Lambda$CDM reference,
+compared with Fig.~1a of Ref.~\cite{DasII}.}
+\label{tab:quantiles}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+quantity & Ref.~\cite{DasII} & this work \\
+\hline
+fraction below $\Lambda$CDM$+265$ & 0.186 & 0.212 \\
+fraction below $\Lambda$CDM$+15$  & 0.003 & 0.0021 \\
+fraction at or below $\Lambda$CDM & $1.8\times10^{-4}$ & $6.7\times10^{-5}$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\begin{table}[t]
+\caption{The six winning realizations in the independent 90{,}000-seed scan
+using the official Pantheon$+$ convention. $\Delta\chi^2$ is against its
+like-for-like $\Lambda$CDM reference; $h$ and $\Omega_m$ are derived at the
+per-seed optimum. The original one-redshift convention selects exactly the
+same six seeds.}
+\label{tab:winners}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+seed & $\Delta\chi^2_{\rm SN}$ & $h$ & $\Omega_m$ & $\alpha$ \\
+\hline
+52987 & $-3.85$ & 0.733 & 0.369 & 0.0104 \\
+57684 & $-2.93$ & 0.731 & 0.306 & 0.0091 \\
+5009  & $-1.74$ & 0.723 & 0.397 & 0.0085 \\
+87017 & $-1.61$ & 0.711 & 0.339 & 0.0085 \\
+36050 & $-1.08$ & 0.730 & 0.779 & 0.0092 \\
+72489 & $-0.53$ & 0.732 & 0.639 & 0.0071 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:quantiles} shows the distribution-level comparison and
+Table~\ref{tab:winners} the winners. Six winners against 16 published is a
+genuine rate deficit ($P(X \le 6 \mid 16) = 0.004$ if the published rate is
+treated as fixed). The different search algorithms are one possible cause,
+but the discrepancy is not resolved. The quantiles agree to a factor
+$1.2$--$1.5$, and the winner population lands
+inside the published parameter ranges ($H_0 \in [65, 82.5]$,
+$\Omega_m^0 = 0.58 \pm 0.19$ Bayesian-averaged~\cite{DasII}). We regard the
+existence and parameter-population parts of the selection claim as
+independently reproduced, but not its exact rate.
+
+The winning mechanism is a compound coincidence, visible in any winner's
+history: the realization's $\rho_\Lambda$ happens to be positive and of
+order $\rho_m$ precisely at $z \lesssim 0.5$, where the supernova leverage
+on acceleration is concentrated, while wandering freely (tens of sign
+changes) at higher redshift where the Hubble diagram integrates over it.
+
+\section{Expansion-rate tests of the selected winners}
+\label{sec:exclusion}
+
+The luminosity distance integrates $1/H$: positive and negative excursions
+of a sign-fluctuating $\Lambda$ partially cancel in $d_L(z)$ while remaining
+fully exposed in $H(z)$ itself~\cite{Astier2000,MBS2001,HutererStarkman}.
+Quantitatively, the 20 best realizations deviate from their best-matched
+flat $\Lambda$CDM by $4$--$16\%$ rms in $H(z)$ over $z < 2$ (median
+$7.0\%$); the top winner fits the Hubble diagram better than $\Lambda$CDM
+while deviating from every $\Lambda$CDM expansion history by $23\%$ at
+$z = 1$. Direct expansion-rate data therefore probe exactly what the
+supernova fit cannot.
+
+\emph{Cosmic chronometers.} Adding the 15-point BC03 compilation of
+Moresco et al.~\cite{Moresco2012,Moresco2016} with diagonal errors and
+re-optimizing each winner jointly leaves one survivor (seed 57684 at
+$\Delta\chi^2 = -1.4$); including the published IMF and stellar-population
+systematic covariance~\cite{MorescoCov} removes its small advantage
+($\Delta\chi^2 = +1.0$). This is not a statistically strong
+chronometer-only exclusion; it establishes only that none of the six remains
+better than the corresponding reference under this covariance model. These
+standalone chronometer values retain the original one-redshift convention;
+the full joint test below uses the official convention throughout.
+
+\emph{BAO with per-realization sound horizons.} BAO constrains $D/r_d$, and
+an everpresent component modifies the expansion before recombination, so
+each realization carries its own drag-scale $r_d$. We compute it through
+the same integrator: numerically from $a = 10^{-4}$ to the drag epoch with
+the realization's own $H(a)$, a $\Lambda$-free radiation completion below
+$a = 10^{-4}$ (the same assumption Model~1's initial condition makes), the
+Eisenstein-Hu drag redshift~\cite{EH98} with its normalization calibrated
+once to the Planck Boltzmann value, and $\Omega_b h^2 = 0.02237$ fixed. The
+independent implementation gives $r_d = 147.21\,\mathrm{Mpc}$ for Planck
+$\Lambda$CDM against the target $147.09$. This is a calibrated background
+prescription, not a self-consistent recombination and perturbation
+calculation for a fluctuating early component. The data are the 13 DESI DR2
+measurements with their full covariance~\cite{DESIDR2}.
+
+\begin{table}[t]
+\caption{Full joint test (SN $+$ full-covariance chronometers $+$ DESI DR2 BAO), with
+$(\Omega_m^0 h^2, \alpha)$ re-optimized per seed and $r_d$ computed per
+realization, using the official Pantheon$+$ redshift convention throughout.
+The joint flat $\Lambda$CDM reference is $\chi^2 = 1494.29$ at
+$\Omega_m = 0.310$, $h = 0.695$, $r_d = 145.50\,\mathrm{Mpc}$.}
+\label{tab:joint}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+seed & $\Delta\chi^2_{\rm SN}$ & $\Delta\chi^2_{\rm joint}$ & $r_d$ [Mpc] \\
+\hline
+52987 & $-3.85$ & $+759$  & 123.5 \\
+57684 & $-2.93$ & $+482$  & 116.5 \\
+5009  & $-1.74$ & $+128$  & 120.4 \\
+87017 & $-1.61$ & $+246$  & 111.3 \\
+36050 & $-1.08$ & $+1974$ & 89.8  \\
+72489 & $-0.53$ & $+1070$ & 104.5 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Table~\ref{tab:joint} gives the verdict for the selected set: zero
+survivors, with margins from $+128$ to $+1974$. The optimizer, free to trade
+the supernova fit against the BAO fit per seed, finds no compromise under
+the stated likelihood and drag prescription.
+
+We stress test how much the drag prescription could matter. For each winner
+we build a heuristic envelope on $r_d$: the drag redshift shifted by
+$\pm 20$, covering both the residual fitting-form error and the drag-epoch
+shift induced by the realization's own $3$--$41\%$ expansion perturbation
+at $z \sim 10^3$ through the steep recombination cliff; $\Omega_b h^2$
+freed by $\pm 0.002$, four times the BBN and Planck uncertainty; and the
+$\Lambda$-free early completion bounded by each winner's own measured
+fluctuation fraction in its earliest computed decade. The envelopes total
+$2.6$--$6.2\,\mathrm{Mpc}$ per winner. Minimizing each winner's joint
+$\chi^2$ continuously over its envelope, with $(\Omega_m^0 h^2, \alpha)$
+re-optimized against the shifted ruler, leaves a minimum penalty of
+$+83$ (two independent implementations: $+82.6$ and $+83.5$): the exclusion
+is not a knife-edge function of the ruler calibration. We emphasize that
+these allowances are heuristic, not derived:
+the residual conditionality is that a recombination and perturbation
+calculation in a fluctuating-$\Lambda$ cosmology has not been performed,
+and non-standard recombination physics is not bounded here. Whether either
+effect can supply a shift of the required size is not established here.
+
+\section{The sound-horizon mechanism}
+\label{sec:mechanism}
+
+The dominant killer is not the late-time wiggles but $r_d$, through a
+three-way tension:
+
+(i) \emph{The supernova win requires high matter density.} To reach
+$h \approx 0.73$ with a modest stochastic $\Omega_\Lambda$, winners sit at
+$\Omega_m^0 h^2 \approx 0.19$--$0.41$. High $\omega_m$ alone pulls $r_d$
+from $147$ toward $\sim 135\,\mathrm{Mpc}$ and below.
+
+(ii) \emph{An everpresent component does not switch off before
+recombination.} By construction $|\rho_\Lambda|$ tracks the ambient density
+at every epoch, so it perturbs $H$ inside the sound-horizon integral. Its
+effect is not a uniform additional reduction: relative to a background with
+the same matter density and no stochastic component, it shifts $r_d$ in
+both directions across the six seeds. The high matter density is the common
+source of the short ruler.
+
+(iii) \emph{BAO measures $D/r_d$ at the percent level.} With $r_d$
+$15$--$35\%$ low, thirteen tight, correlated measurements convert the
+deficit into hundreds of units of $\chi^2$.
+
+The six cases expose a structural tension worth testing more broadly. The
+property that makes Everpresent $\Lambda$ attractive, an amplitude locked
+to the ambient density at \emph{all} epochs, prevents a clean separation of
+early and late expansion. For these selected seeds, distance integration
+permits a supernova improvement while the calibrated standard ruler
+produces large penalties. This does not prove that every possible Model~1
+history fails a joint search. It complements the CMB-based difficulty
+already reported by the authors themselves (best CMB seed $+157$ with
+$H_0 \in [40, 51]$~\cite{DasII}). Although DESI observes low-redshift
+distances, the $r_d$ interpretation used here explicitly imports
+early-universe assumptions.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+The rare-tail existence and parameter-population parts of the supernova
+selection claim of Ref.~\cite{DasII} are independently reproduced, including
+an independent 90{,}000-seed scan that recovers exactly the same six seeds
+under two redshift conventions. The factor $2.7$ rate deficit and the source
+paper's approximate $1485.3$ reference remain unresolved. For the six
+selected seeds, the joint background likelihood gives a specific and
+quantified failure: all are strongly disfavored once the calibrated
+per-realization sound horizon is included. This result is conditional on the
+fixed baryon density, early radiation completion, drag calibration, and
+Gaussian DESI distance likelihood used here. Establishing a physical
+exclusion of Model~1 as a whole would require a joint seed-space search and a
+self-consistent recombination and perturbation treatment. The analysis
+nevertheless illustrates a general lesson for
+stochastic dark-energy models: reproduction of a selection claim requires
+distribution-level targets, not tail anecdotes, and any ``everpresent''
+mechanism must be priced against the standard ruler, not only against
+integrated distances.
+
+\section*{Reproducibility, data and code}
+
+All numerical inputs are public: the Pantheon$+$SH0ES release, the Moresco
+chronometer compilation and covariance recipe (repository commit
+\texttt{8814133}), and the DESI DR2 Gaussian likelihood files. The complete
+pipeline (both independent implementations, every likelihood construction,
+the per-realization sound horizons, the load-bearing machine-readable outputs,
+and the
+audit trail including failed attempts and their corrections) is packaged
+with SHA-256 checksums of every declared input and load-bearing output, a frozen environment
+specification, and the exact random-number convention that fixes every
+realization, in a reproducibility archive accompanying this paper
+(\texttt{REPRODUCIBILITY.md}), archived at Zenodo under
+\href{https://doi.org/10.5281/zenodo.21721755}{doi:10.5281/zenodo.21721755}.
+
+\section*{Automated-assistance disclosure}
+
+This work was carried out in an AI-augmented workflow. Language-model
+assistants (Anthropic Claude, OpenAI Codex) wrote and cross-verified analysis
+code under pre-registered falsification criteria, performed literature
+searches, and drafted text. The supernova selection was independently
+rescanned over all 90{,}000 seeds. The sound horizon and DESI likelihood were
+also reimplemented independently; fixed-point ruler values agree within
+$0.20\,\mathrm{Mpc}$, while endpoint treatment can shift large tail
+$\chi^2$ values by up to about 10 without changing the verdict. Full
+chronometer covariance and multi-start joint optimizations were added in the
+independent audit. No Boltzmann, recombination, or perturbation solver for
+Everpresent $\Lambda$ was used. All scientific claims were gated on
+inspectable numerical artifacts; the human author directed the research,
+set the evidentiary standards, and is responsible for the content. A full
+audit trail, including documented corrections and retractions of
+intermediate claims, is preserved in the repository.
+
+\begin{thebibliography}{99}
+
+\bibitem{Sorkin2007} R.~D.~Sorkin,
+``Is the cosmological `constant' a nonlocal quantum residue of discreteness
+of the causal set type?,''
+AIP Conf.\ Proc.\ \textbf{957}, 142 (2007), arXiv:0710.1675.
+
+\bibitem{Ahmed2004} M.~Ahmed, S.~Dodelson, P.~B.~Greene and R.~Sorkin,
+``Everpresent $\Lambda$,''
+Phys.\ Rev.\ D \textbf{69}, 103523 (2004), arXiv:astro-ph/0209274.
+
+\bibitem{DasI} S.~Das, A.~Nasiri and Y.~K.~Yazdi,
+``Aspects of Everpresent $\Lambda$. Part I. A fluctuating cosmological
+constant from spacetime discreteness,''
+JCAP \textbf{10} (2023) 047, arXiv:2304.03819.
+
+\bibitem{DasII} S.~Das, A.~Nasiri and Y.~K.~Yazdi,
+``Aspects of Everpresent $\Lambda$. Part II. Cosmological tests of current
+models,'' JCAP \textbf{10} (2024) 076, arXiv:2307.13743.
+
+\bibitem{Zwane2018} N.~Zwane, N.~Afshordi and R.~D.~Sorkin,
+``Cosmological tests of Everpresent $\Lambda$,''
+Class.\ Quant.\ Grav.\ \textbf{35}, 194002 (2018), arXiv:1703.06265.
+
+\bibitem{Brout2022} D.~Brout et al.,
+``The Pantheon$+$ analysis: cosmological constraints,''
+Astrophys.\ J.\ \textbf{938}, 110 (2022), arXiv:2202.04077.
+
+\bibitem{Riess2022} A.~G.~Riess et al.,
+``A comprehensive measurement of the local value of the Hubble constant,''
+Astrophys.\ J.\ Lett.\ \textbf{934}, L7 (2022), arXiv:2112.04510.
+
+\bibitem{Moresco2012} M.~Moresco et al.,
+``Improved constraints on the expansion rate of the Universe up to
+$z \sim 1.1$ from the spectroscopic evolution of cosmic chronometers,''
+JCAP \textbf{08} (2012) 006, arXiv:1201.3609.
+
+\bibitem{Moresco2016} M.~Moresco et al.,
+``A 6\% measurement of the Hubble parameter at $z \sim 0.45$,''
+JCAP \textbf{05} (2016) 014, arXiv:1601.01701.
+
+\bibitem{MorescoCov} M.~Moresco et al.,
+``Setting the stage for cosmic chronometers. II. Impact of stellar
+population synthesis models,''
+Astrophys.\ J.\ \textbf{898}, 82 (2020), arXiv:2003.07362.
+
+\bibitem{DESIDR2} DESI Collaboration,
+``DESI DR2 results II: measurements of baryon acoustic oscillations and
+model-independent cosmological constraints,''
+Phys.\ Rev.\ D \textbf{112}, 083515 (2025), arXiv:2503.14738.
+
+\bibitem{EH98} D.~J.~Eisenstein and W.~Hu,
+``Baryonic features in the matter transfer function,''
+Astrophys.\ J.\ \textbf{496}, 605 (1998), arXiv:astro-ph/9709112.
+
+\bibitem{Astier2000} P.~Astier,
+``Can luminosity distance measurements probe the equation of state of dark
+energy?,'' Phys.\ Lett.\ B \textbf{500}, 8 (2001), arXiv:astro-ph/0008306.
+
+\bibitem{MBS2001} I.~Maor, R.~Brustein and P.~J.~Steinhardt,
+``Limitations in using luminosity distance to determine the equation of
+state of the universe,''
+Phys.\ Rev.\ Lett.\ \textbf{86}, 6 (2001), arXiv:astro-ph/0007297.
+
+\bibitem{HutererStarkman} D.~Huterer and G.~Starkman,
+``Parameterization of dark-energy properties: a principal-component
+approach,'' Phys.\ Rev.\ Lett.\ \textbf{90}, 031301 (2003),
+arXiv:astro-ph/0207517.
+
+\end{thebibliography}
+
+\end{document}

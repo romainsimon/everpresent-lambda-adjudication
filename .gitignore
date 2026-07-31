@@ -1,0 +1,17 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+*.nbi
+*.nbc
+.pytest_cache/
+
+# Downloaded external inputs
+output/computations/holographic-de-desi/pantheon_plus_data/
+raw/datasets/desi_gaussian_bao_ALL_GCcomb_mean.txt
+raw/datasets/desi_gaussian_bao_ALL_GCcomb_cov.txt
+
+# Generated local outputs
+output/papers/everpresent-adjudication/reproducibility-archive.tar.gz
+output/computations/inhomogeneous-cosmology-codex-verify/bao_official_recheck.json
+*.pdf

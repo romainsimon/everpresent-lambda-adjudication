@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite the Zenodo preprint."
+title: "Everpresent Lambda adjudication reproducibility code"
+type: software
+authors:
+  - family-names: Simon
+    given-names: Romain
+version: 1.0.0
+date-released: 2026-07-31
+doi: 10.5281/zenodo.21721755
+url: "https://github.com/romainsimon/everpresent-lambda-adjudication"
+preferred-citation:
+  type: article
+  title: "Supernova success and sound-horizon failure of Everpresent Lambda: an independent test of stochastic dark energy"
+  authors:
+    - family-names: Simon
+      given-names: Romain
+  year: 2026
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.21721755
