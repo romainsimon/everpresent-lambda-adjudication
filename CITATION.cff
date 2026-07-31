@@ -5,6 +5,7 @@ type: software
 authors:
   - family-names: Simon
     given-names: Romain
+    orcid: "https://orcid.org/0009-0009-0357-8354"
 version: 1.0.0
 date-released: 2026-07-31
 doi: 10.5281/zenodo.21721755
@@ -15,6 +16,7 @@ preferred-citation:
   authors:
     - family-names: Simon
       given-names: Romain
+      orcid: "https://orcid.org/0009-0009-0357-8354"
   year: 2026
   publisher:
     name: Zenodo
