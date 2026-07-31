@@ -27,8 +27,10 @@ recombination and perturbation calculation.
 ## Public artifacts
 
 - [Paper, source package, and archived release](https://doi.org/10.5281/zenodo.21721755)
+- [French high-school-level guide](output/pdf/everpresent-lambda-guide-terminale-fr.pdf)
 - [Detailed reproduction protocol](output/papers/everpresent-adjudication/REPRODUCIBILITY.md)
 - [Paper source](output/papers/everpresent-adjudication/main.tex)
+- [French guide builder](output/papers/everpresent-adjudication/build_french_guide.py)
 - [Primary implementation](tools/inhomogeneous-cosmology/)
 - [Independent verification implementation](tools/inhomogeneous-cosmology-codex-verify/)
 - [Machine-readable results](output/computations/)
@@ -90,6 +92,12 @@ The expected envelope-refit penalty is approximately `+83.3`. The full
 90,000-seed scans are computationally heavier; exact commands and expected
 artifacts are documented in
 [REPRODUCIBILITY.md](output/papers/everpresent-adjudication/REPRODUCIBILITY.md).
+
+Rebuild the French explanatory guide:
+
+```bash
+python output/papers/everpresent-adjudication/build_french_guide.py
+```
 
 ## Directory map
 

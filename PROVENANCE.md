@@ -33,3 +33,13 @@ Before the first GitHub commit:
 
 No file from the private research workspace was copied outside the Zenodo
 allowlist, and no repository history from that workspace is present here.
+
+## Post-release educational guide
+
+The French high-school-level guide was added after the initial public release.
+Its numerical claims were transcribed from the public manuscript and declared
+JSON artifacts in this repository. Its ReportLab builder and review notes are
+included alongside the PDF. The cover illustration was generated with an
+OpenAI image model for the public Yuki Capital essay and is explicitly labeled
+as a conceptual image, not scientific data. No private research file was used
+as guide input.

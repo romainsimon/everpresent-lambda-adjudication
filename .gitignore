@@ -15,3 +15,4 @@ raw/datasets/desi_gaussian_bao_ALL_GCcomb_cov.txt
 output/papers/everpresent-adjudication/reproducibility-archive.tar.gz
 output/computations/inhomogeneous-cosmology-codex-verify/bao_official_recheck.json
 *.pdf
+!output/pdf/everpresent-lambda-guide-terminale-fr.pdf
