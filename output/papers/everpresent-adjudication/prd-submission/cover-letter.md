@@ -43,4 +43,4 @@ Independent Researcher
 
 ORCID: <https://orcid.org/0009-0009-0357-8354>
 
-Contact email: [ADD BEFORE SUBMISSION]
+Contact email: contact@romainsimon.net

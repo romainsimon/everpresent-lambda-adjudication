@@ -71,8 +71,8 @@ identified within the paper's stated claim. Submission as a standard PRD
 Research Article is justified.
 
 This recommendation does not cross the human gate. Before submission, the
-author must read and approve the final PDF, add an active contact email, verify
-the ORCID association, and confirm funding, competing-interest, and AI-use
+author must read and approve the final PDF, verify the ORCID association, and
+confirm funding, competing-interest, and AI-use
 declarations in the APS portal.
 
 ## Tool and computational resource disclosure

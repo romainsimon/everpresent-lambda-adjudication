@@ -18,11 +18,11 @@ independent test of stochastic dark energy
 - Affiliation: Independent Researcher
 - ORCID: 0009-0009-0357-8354
 - Corresponding author: Romain Simon
-- Contact email: **AUTHOR ACTION REQUIRED**
+- Contact email: contact@romainsimon.net
 
 ## Abstract
 
-Use the abstract from \`../main.tex\` verbatim. It is also embedded in the
+Use the abstract from `../main.tex` verbatim. It is also embedded in the
 frozen PDF; maintaining a single source avoids portal/manuscript drift.
 
 ## Public records
@@ -40,15 +40,15 @@ The data and code necessary to reproduce the results are publicly available
 at Zenodo under <https://doi.org/10.5281/zenodo.21721755>. The external
 Pantheon+SH0ES, Moresco cosmic-chronometer, and DESI DR2 inputs are publicly
 available from the repositories cited in the manuscript; pinned download
-locations and SHA-256 checksums are provided in \`REPRODUCIBILITY.md\` in the
+locations and SHA-256 checksums are provided in `REPRODUCIBILITY.md` in the
 archive.
 
 ## Automated-assistance disclosure
 
 Automated assistance was used substantively. Anthropic Claude Code (logged
-model identifiers \`claude-fable-5\` and \`claude-opus-5\`) assisted with
+model identifiers `claude-fable-5` and `claude-opus-5`) assisted with
 analysis-code drafting, numerical execution, literature search, and manuscript
-drafting. OpenAI Codex (logged model identifier \`gpt-5.6-sol\`) independently
+drafting. OpenAI Codex (logged model identifier `gpt-5.6-sol`) independently
 inspected and reimplemented load-bearing calculations, identified and
 corrected errors, and ran final stress tests and consistency checks. The human
 author set the hypotheses, data scope, preregistered falsification criteria,

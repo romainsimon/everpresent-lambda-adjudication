@@ -8,8 +8,8 @@ manuscript.
 The archived local session logs associated with the research record the
 following model identifiers:
 
-- Anthropic Claude Code: \`claude-fable-5\` and \`claude-opus-5\`
-- OpenAI Codex: \`gpt-5.6-sol\`
+- Anthropic Claude Code: `claude-fable-5` and `claude-opus-5`
+- OpenAI Codex: `gpt-5.6-sol`
 
 These strings are reported exactly as logged. No unrecorded commercial model
 name or version is inferred from them.
