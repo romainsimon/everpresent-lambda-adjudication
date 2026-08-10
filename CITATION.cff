@@ -5,9 +5,9 @@ type: software
 authors:
   - family-names: Simon
     given-names: Romain
-version: 1.0.0
-date-released: 2026-07-31
-doi: 10.5281/zenodo.21721755
+version: 1.0.1
+date-released: 2026-08-10
+doi: 10.5281/zenodo.21870908
 url: "https://github.com/romainsimon/everpresent-lambda-adjudication"
 preferred-citation:
   type: article
@@ -18,4 +18,4 @@ preferred-citation:
   year: 2026
   publisher:
     name: Zenodo
-  doi: 10.5281/zenodo.21721755
+  doi: 10.5281/zenodo.21870908

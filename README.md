@@ -1,6 +1,6 @@
 # Everpresent Lambda adjudication
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21721755.svg)](https://doi.org/10.5281/zenodo.21721755)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21721754.svg)](https://doi.org/10.5281/zenodo.21721754)
 
 Public code, machine-readable results, and reproduction instructions for:
 
@@ -26,7 +26,8 @@ recombination and perturbation calculation.
 
 ## Public artifacts
 
-- [Paper, source package, and archived release](https://doi.org/10.5281/zenodo.21721755)
+- [Paper, source package, and archived release (version 1.0.1)](https://doi.org/10.5281/zenodo.21870908)
+- [Plain-language illustrated explanation](https://yukicapital.com/everpresent-lambda-supernova-bao-test)
 - [Detailed reproduction protocol](output/papers/everpresent-adjudication/REPRODUCIBILITY.md)
 - [Paper source](output/papers/everpresent-adjudication/main.tex)
 - [Primary implementation](tools/inhomogeneous-cosmology/)
@@ -127,4 +128,4 @@ Use the metadata in [CITATION.cff](CITATION.cff), or cite:
 
 > Simon, R. (2026). *Supernova success and sound-horizon failure of
 > Everpresent Lambda: an independent test of stochastic dark energy*
-> (Version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.21721755
+> (Version 1.0.1). Zenodo. https://doi.org/10.5281/zenodo.21870908
